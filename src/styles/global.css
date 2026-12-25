@@ -1,0 +1,848 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1c1f26;
+  --muted: #6b7280;
+  --primary: #1f6feb;
+  --primary-text: #ffffff;
+  --danger: #c62828;
+  --border: #dde1e7;
+  --radius: 10px;
+  --space: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px var(--space);
+}
+
+.app-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.app-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--primary-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.error {
+  color: var(--danger);
+}
+
+/* ---------- shared ---------- */
+.muted {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+
+/* 44px minimum keeps buttons easy to hit on a phone */
+.button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.section-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 24px 0 8px;
+}
+
+.alert {
+  padding: 12px var(--space);
+  border: 1px solid #fecaca;
+  border-radius: var(--radius);
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.alert p {
+  margin: 0 0 8px;
+}
+
+.alert p:last-child {
+  margin: 0;
+}
+
+.alert ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.badge-in-progress {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ---------- games list ---------- */
+.game-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.game-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.game-card:hover {
+  border-color: var(--primary);
+}
+
+.game-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.game-card-name {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.game-card-winner {
+  margin: 8px 0 0;
+}
+
+.empty-state {
+  margin-top: var(--space);
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+/* ---------- forms ---------- */
+.form {
+  display: grid;
+  gap: 20px;
+  margin-top: var(--space);
+}
+
+.field {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.field legend,
+.field > label {
+  font-weight: 600;
+  padding: 0;
+}
+
+.field input[type='text'],
+.field input[type='number'] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin: 4px 0 0;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice-selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+  background: #eff6ff;
+}
+
+.choice:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.choice-title {
+  font-weight: 600;
+}
+
+.choice-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.player-inputs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.player-row {
+  display: flex;
+  gap: 8px;
+}
+
+.player-row input {
+  flex: 1;
+}
+
+.icon-button {
+  width: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---------- game page ---------- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.game-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.game-header-top h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.banner {
+  margin-top: 12px;
+  padding: 10px var(--space);
+  border-radius: var(--radius);
+  background: #e5e7eb;
+}
+
+.banner-success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* standings */
+.standings {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.standing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.standing-out {
+  opacity: 0.6;
+}
+
+.standing-winner {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.standing-rank {
+  width: 28px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.standing-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.standing-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.standing-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.standing-total {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.limit {
+  margin-top: 6px;
+  display: grid;
+  gap: 4px;
+}
+
+.limit-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.limit-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.limit-ok {
+  background: #22c55e;
+}
+
+.limit-warn {
+  background: #f59e0b;
+}
+
+.limit-danger {
+  background: #ef4444;
+}
+
+/* rounds grid */
+.table-scroll {
+  margin-top: 8px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.rounds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.rounds-table th,
+.rounds-table td {
+  padding: 10px 12px;
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.rounds-table thead th {
+  background: #f9fafb;
+  font-weight: 600;
+}
+
+/* The round column stays visible while the table scrolls sideways on a phone */
+.rounds-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  background: #f9fafb;
+}
+
+.rounds-table tfoot th,
+.rounds-table tfoot td {
+  border-top: 2px solid var(--border);
+  border-bottom: 0;
+  font-weight: 700;
+  background: #f9fafb;
+}
+
+.col-out,
+.cell-empty {
+  color: var(--muted);
+}
+
+.cell-tag {
+  margin-left: 2px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.legend {
+  margin-top: 8px;
+  font-size: 0.8rem;
+}
+
+/* ---------- action bar ---------- */
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space);
+}
+
+/* ---------- modal (native <dialog>) ---------- */
+.modal {
+  width: min(560px, calc(100% - 32px));
+  max-width: none;
+  padding: 0; /* required: lets us tell a backdrop click from a content click */
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.modal::backdrop {
+  background: rgba(17, 24, 39, 0.5);
+}
+
+.modal-content {
+  padding: var(--space);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* No page scrolling behind an open modal */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* On phones the modal becomes a bottom sheet */
+@media (max-width: 600px) {
+  .modal {
+    width: 100%;
+    margin: auto 0 0;
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+/* ---------- round form ---------- */
+.round-form {
+  display: grid;
+  gap: 16px;
+}
+
+.round-row {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.round-row legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip-selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.chip:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.points-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.points-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+/* replaces `.standing-out { opacity: 0.6; }` */
+.standing-out .standing-rank,
+.standing-out .standing-name,
+.standing-out .standing-total,
+.standing-out .limit {
+  opacity: 0.6;
+}
+
+.button-small {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+
+.button-danger {
+  background: var(--danger);
+}
+
+.button-danger-outline {
+  color: var(--danger);
+  border-color: #fecaca;
+}
+
+.rejoin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.confirm-body {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.confirm-body p {
+  margin: 0;
+}
+
+.confirm-body + .alert {
+  margin-bottom: 16px;
+}
+
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* ---------- loading placeholders ---------- */
+.skeleton {
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.skeleton-stack {
+  display: grid;
+  gap: 8px;
+  margin-top: var(--space);
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* ---------- touch polish ---------- */
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Removes the double-tap-to-zoom delay, so chips and buttons respond instantly */
+a,
+button,
+label,
+input {
+  touch-action: manipulation;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 600px) {
+  .app-main {
+    padding: 12px;
+  }
+
+  /* Add round is the main action: make it a full-width, easy target */
+  .action-bar .button:first-child {
+    flex: 1 1 100%;
+  }
+
+  .standing-total {
+    font-size: 1.4rem;
+  }
+}
+
+.undo-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* ---------- games list ---------- */
+.game-list {
+  list-style: none; /* no bullets */
+  margin: 0;
+  padding: 0; /* removes the browser's default left indent */
+  display: grid;
+  gap: 12px;
+}
+
+.game-list > li {
+  margin: 0;
+}
+
+.game-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.game-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.game-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Optional: two columns on wider screens (delete this block to keep a single column) */
+@media (min-width: 640px) {
+  .game-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- plain-list (simple list of links) ---------- */
+.plain-list {
+  list-style: none;
+  margin: var(--space) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+/* Each item looks like a small card */
+.plain-list li {
+  position: relative; /* lets the link below cover the whole card */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.plain-list li:hover {
+  border-color: var(--primary);
+}
+
+.plain-list a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* Stretches the link's clickable area over the entire card, not just the text */
+.plain-list a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* The status text on the right */
+.plain-list small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
