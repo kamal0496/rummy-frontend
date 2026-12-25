@@ -1,66 +1,61 @@
 # =====================================================================
-# Frontend CI (Continuous Integration)
-#
-# What this does, in plain words:
-#   Every time you push frontend code, GitHub starts a brand-new, empty
-#   Linux computer, installs Node.js on it, installs your libraries,
-#   checks your code for mistakes (lint) and builds the app.
-#   If anything fails you get a red X on your commit; if all is well,
-#   a green check.
-#
-# Lines starting with # are comments: they do nothing, they only explain.
+# Frontend CI/CD
+#   CI = lint and build (job 1)
+#   CD = deploy to Render, only if job 1 passed (job 2)
 # =====================================================================
 name: Frontend CI
 
-# ---------------------------------------------------------------------
-# WHEN should this run?
-# ---------------------------------------------------------------------
 on:
   push:
-    branches: [main]            # whenever code is pushed to the main branch
+    branches: [main]
   pull_request:
-    branches: [main]            # and whenever a pull request targets main
+    branches: [main]
 
-# ---------------------------------------------------------------------
-# SAFETY: this job may only READ the repository, nothing more.
-# ---------------------------------------------------------------------
 permissions:
   contents: read
 
-# ---------------------------------------------------------------------
-# JOBS: a job is a list of steps that runs on one fresh machine.
-# ---------------------------------------------------------------------
 jobs:
+  # ===================================================================
+  # JOB 1: Lint and build (CI): same as before
+  # ===================================================================
   lint-and-build:
     name: Lint and build
-    runs-on: ubuntu-latest      # the fresh machine: a clean Linux computer
-    timeout-minutes: 10         # stop the job if it hangs, so it never runs forever
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
-      # Step 1: download your code onto the fresh machine
       - name: Download the code
         uses: actions/checkout@v4
 
-      # Step 2: install Node.js (the engine that runs npm and Vite).
-      # "cache: npm" remembers downloaded libraries, so the next run is faster.
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22      # use the same major number as `node -v` on your machine
+          node-version: 22
           cache: npm
 
-      # Step 3: install your libraries.
-      # "npm ci" installs the exact versions written in package-lock.json,
-      # so every run is identical (unlike "npm install", which may change things).
       - name: Install libraries
         run: npm ci
 
-      # Step 4: check the code for mistakes and style problems (ESLint).
-      # Optional: add  -- --max-warnings 0  to also fail on warnings.
       - name: Lint
         run: npm run lint
 
-      # Step 5: make the production build. If this fails, the app
-      # could not be shipped.
       - name: Build
         run: npm run build
+
+  # ===================================================================
+  # JOB 2: Deploy (CD)
+  # ===================================================================
+  deploy:
+    name: Deploy to Render
+    needs: lint-and-build     # only runs if job 1 passed
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      # Same idea as the backend: call the site's secret deploy hook,
+      # asking for exactly the commit that was just tested.
+      - name: Tell Render to deploy this commit
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl --fail --silent --show-error -X POST "${DEPLOY_HOOK}&ref=${{ github.sha }}"
