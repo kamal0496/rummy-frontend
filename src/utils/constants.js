@@ -39,7 +39,7 @@ export const ROUND_STATUS_LABEL = {
 // Short tags shown next to a score in the rounds grid. PLAYED has none, so plain scores stay clean.
 export const ROUND_STATUS_SHORT = {
   WINNER: 'W',
-  FIRST_DROP: 'D',
+  FIRST_DROP: 'FD',
   MIDDLE_DROP: 'MD',
   FULL_COUNT: 'FC',
 };

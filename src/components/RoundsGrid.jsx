@@ -58,7 +58,7 @@ export default function RoundsGrid({ rounds, standings }) {
           </div>
 
           <p className="muted legend">
-            W = winner · D = first drop · MD = middle drop · FC = full count
+            W = winner · FD = first drop · MD = middle drop · FC = full count
           </p>
         </>
       )}
